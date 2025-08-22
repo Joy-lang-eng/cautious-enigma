@@ -1,0 +1,71 @@
+print(" PETROLEUM INDUSTRY CALCULATOR")
+print("--------------------------------")
+print("Select a calculator:")
+print("1.API CALCULATION")
+print("2.REFLECTION COEFFICIENT")
+print("3.PRESSURE GRADIENT CALCULATION(OIL WELL)")
+print("4.OIL VOLUME CALCULATION(CYLINDRICAL TANK)")
+print("5.FLOW RATE (DARCY'S LAW-LINEAR FLOW)")
+print("6.           EXIT")
+while True:
+    choice= input("enter your choice of calculation(1-6):")
+    if choice =="1" :
+        print("API CALCULATION")
+        specific_gravitiy=float(input("enter specific gravity(water=1):"))
+        api_gravity=(141.5/specific_gravitiy)-131.5
+        print(f"API GRAVITY:{api_gravity:.2f}")
+
+    elif choice =="2" :
+          print("REFLECTION COEFFICIENT")
+          V1=float(input("enter velocity of layer 1 :"))
+          V2=float(input("enter velocity of layer 2 :"))
+          V3=float(input("enter velocity of layer 3 :"))
+          rho1=float(input("enter density of layer 1 :"))
+          rho2=float(input("enter density of layer 2 :"))
+          rho3=float(input("enter density of layer 3 :"))
+          Z1=(rho1*V1) #ACOUSTIC IMPEDANCE OF LAYER 1
+          Z2=(rho2*V2) #ACOUSTIC IMPEDANCE OF LAYER 2
+          Z3=(rho3*V3) #ACOUSTIC IMPEDANCE OF LAYER 3
+          R12=((Z2-Z1)/(Z2+Z1))
+          R23=((Z3-Z2)/(Z3+Z2))
+          print(f"REFLECTION COEFFICIENT AT THE BOUNDARY OF LAYER 1 AND 2:{R12:}")
+          print(f"REFLECTION COEFFICIENT AT THE BOUNDARY OF LAYER 2 AND 3:{R23:}")
+
+    elif choice=="3"  :
+         print("PRESSURE GRADIENT CALCULATION (OIL TANK)")
+         oil_gravity=float(input("enter oil gravity(API):"))
+         depth=float(input("enter depth(ft):"))
+         oil_density=(62.4*(oil_gravity+131.5))
+         pressure_gradient=oil_density/144
+         pressure_bottomhole=pressure_gradient*depth
+         print(f"bottomholepressure(approximate):{pressure_bottomhole:.2f}psi")
+
+    elif choice=="4" :
+         print("OIL VOLUME CALCULATION (CYLINDRICAL TANK)")
+         diameter=float(input("enter tank diameter(ft):"))
+         length=float(input("enter tank length(ft):"))
+         oil_height=float(input("enter oil height(ft):"))
+         radius=diameter/2
+         volume= (3.141592654*radius**2*oil_height)
+         print(f"oil volume:{volume:.2f} cubic feet")
+
+
+    elif choice=="5" :
+         print("FLOW RATE (DARCY'S LAW-LINEAR FLOW -ensure consistent units")
+         permeability=float(input("enter permeability(mD):"))
+         area=float(input("enter area (square ft):"))
+         pressure_diffference=float(input("enter pressure difference (psi):"))
+         viscosity=float(input("enter viscosity (cp):"))
+         length=float(input("enter length (ft):"))
+         #unit conversion from mD to Darcy
+         permeability_convert=permeability*0.001127
+         area_convert=(1/144)#  conversion from square ft to square in 
+         flow_rate=((permeability_convert*area_convert*pressure_diffference)/(viscosity*length))
+         print(f"flow_rate(approximate):{flow_rate:.2f}bbl/day")
+
+
+    elif choice =="6":
+         print("exiting calculator!!!")
+         break
+    else:
+         print("invalid choice. PLEASE  Enter a number between 1--6..")
